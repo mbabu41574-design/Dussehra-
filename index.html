@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dussehra Celebration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body, html { width:100%; height:100%; overflow:hidden; font-family:'Segoe UI', sans-serif; background:black; color:white; }
+
+    /* Landing Screen */
+    #landing {
+      position:fixed; top:0; left:0; width:100%; height:100vh;
+      background: linear-gradient(-45deg, #ff00ff, #00ffff, #ffcc00, #ff0066);
+      background-size:400% 400%;
+      animation: gradientShift 8s ease infinite, zoomInOut 6s ease-in-out infinite;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; transition: opacity 1s ease;
+    }
+    @keyframes gradientShift { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+    @keyframes zoomInOut { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+    #landing h1 { font-size:2rem; margin-bottom:2rem; text-shadow:0 0 20px cyan, 0 0 40px magenta; }
+    #revealBtn {
+      padding:15px 30px; border:none; border-radius:50px; font-size:1.2rem; color:white; background:transparent;
+      cursor:pointer; text-shadow:0 0 10px #fff;
+      box-shadow:0 0 20px #0ff, 0 0 40px #f0f, 0 0 60px #ff0;
+      transition: transform .3s;
+    }
+    #revealBtn:hover { transform:scale(1.1); }
+
+    /* Celebration Page */
+    #celebration {
+      position:fixed; top:0; left:0; width:100%; height:100vh;
+      display:none; opacity:0; flex-direction:column; align-items:center; justify-content:center;
+      background:linear-gradient(135deg,#1a0033,#000033); overflow:hidden; transition:opacity 1s ease;
+    }
+    .title {
+      font-size:2.5rem; font-weight:bold; margin-bottom:10px;
+      animation: disco 3s linear infinite; text-shadow:0 0 20px #fff, 0 0 40px #f0f;
+    }
+    @keyframes disco { 0%{color:#ff0;} 25%{color:#0ff;} 50%{color:#f0f;} 75%{color:#ff6600;} 100%{color:#ff0;} }
+    .durga { width:60%; max-width:300px; border-radius:20px; box-shadow:0 0 30px #f0f,0 0 50px #0ff inset; animation: pulse 5s infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+    .greeting { margin-top:20px; font-size:1.2rem; text-align:center; padding:10px 20px; border-radius:15px;
+      background:linear-gradient(90deg,rgba(255,0,255,0.3),rgba(0,255,255,0.3)); animation: glowText 2s infinite alternate; }
+    @keyframes glowText { from { text-shadow:0 0 10px #ff0; } to { text-shadow:0 0 20px #0ff,0 0 30px #f0f; } }
+    .highlight { font-weight:bold; font-size:1.4rem; animation: zoomBlink 2s infinite; }
+    @keyframes zoomBlink { 0%,100%{color:#ff0;transform:scale(1);} 50%{color:#0ff;transform:scale(1.1);} }
+
+    /* Input Form */
+    .input-area {
+      margin-top:20px;
+      display:flex; flex-direction:column; gap:10px; align-items:center;
+    }
+    .input-area input, .input-area textarea {
+      padding:10px; border:2px solid #0ff; border-radius:8px; background:#111; color:white; width:80%; max-width:300px;
+    }
+    .input-area button {
+      margin-top:10px; padding:10px 20px; border:none; border-radius:20px; background:#ff0099; color:white; cursor:pointer;
+      box-shadow:0 0 20px #ff00cc; transition: transform .2s;
+    }
+    .input-area button:hover { transform:scale(1.05); }
+
+    .buttons { margin-top:25px; display:flex; flex-direction:column; gap:15px; align-items:center; }
+    .gift-button, .whatsapp-btn {
+      padding:12px 25px; border-radius:30px; font-size:1rem; border:none; cursor:pointer; text-decoration:none;
+      color:white; font-weight:bold; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      transition:transform .3s;
+    }
+    .gift-button { background:linear-gradient(90deg,#ff0066,#ff00cc); box-shadow:0 0 20px #ff0099,0 0 40px #ff33cc; }
+    .gift-button:hover { transform:scale(1.1); }
+    .whatsapp-btn { background:#25d366; box-shadow:0 0 20px #25d366,0 0 40px #128c7e; }
+    .whatsapp-btn:hover { transform:scale(1.1); }
+
+    .flower { position:absolute; top:-50px; font-size:1.5rem; animation: fall linear forwards; }
+    @keyframes fall { to { transform:translateY(110vh) rotate(360deg); opacity:0; } }
+    .balloon { position:absolute; bottom:-100px; border-radius:50%; animation: floatUp linear forwards; }
+    @keyframes floatUp { to { transform:translateY(-120vh); opacity:0; } }
+  </style>
+</head>
+<body>
+
+  <!-- Landing Screen -->
+  <div id="landing">
+    <h1>Special Dussehra message waiting for you</h1>
+    <button id="revealBtn">✨ Click to Reveal ✨</button>
+  </div>
+
+  <!-- Celebration Screen -->
+  <div id="celebration">
+    <div class="title">🌟 Happy Dussehra 🌟</div>
+    <img src="Durga.gif" alt="Durga" class="durga">
+    <div class="greeting" id="greetingText">
+      <span class="highlight" id="nameText">Someone</span> ki taraf se: aapko Dussehra ki bahut bahut badhai
+    </div>
+
+    <!-- Input fields -->
+    <div class="input-area">
+      <input type="text" id="nameInput" placeholder="Enter your name">
+      <textarea id="msgInput" rows="2" placeholder="Type your message"></textarea>
+      <button id="updateBtn">Update Greeting</button>
+    </div>
+
+    <div class="buttons">
+      <!-- 🔥🔥 PASTE YOUR AMAZON AFFILIATE LINK BELOW 🔥🔥 -->
+      <a href=" https://amzn.to/4mkYpSy" target="_blank" class="gift-button">🎁Dussehra special gift 🎁 👇</a>
+      <a id="whatsappShare" href="#" target="_blank" class="whatsapp-btn">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const revealBtn = document.getElementById("revealBtn");
+  const landing = document.getElementById("landing");
+  const celebration = document.getElementById("celebration");
+  const greetingText = document.getElementById("greetingText");
+  const nameText = document.getElementById("nameText");
+  const whatsappBtn = document.getElementById("whatsappShare");
+  const nameInput = document.getElementById("nameInput");
+  const msgInput = document.getElementById("msgInput");
+  const updateBtn = document.getElementById("updateBtn");
+
+  const bgMusic = new Audio("Durga.mp3");
+  bgMusic.loop = true;
+
+  // Get URL params
+  const urlParams = new URLSearchParams(window.location.search);
+  let userName = urlParams.get("name") || "Someone";
+  let msg = urlParams.get("msg") || "aapko Dussehra ki bahut bahut badhai";
+
+  // Set initial greeting
+  function updateGreeting() {
+    nameText.textContent = userName;
+    greetingText.innerHTML = `<span class="highlight">${userName}</span> ki taraf se: ${msg}`;
+    let shareUrl = `${window.location.origin}${window.location.pathname}?name=${encodeURIComponent(userName)}&msg=${encodeURIComponent(msg)}`;
+    whatsappBtn.href = `https://wa.me/?text=${encodeURIComponent(userName + " ki taraf se: " + msg + " " + shareUrl)}`;
+  }
+  updateGreeting();
+
+  // Reveal button
+  revealBtn.addEventListener("click", function () {
+    bgMusic.play().catch(err => console.log("Music blocked:", err));
+    landing.style.opacity = "0";
+    setTimeout(() => {
+      landing.style.display = "none";
+      celebration.style.display = "flex";
+      celebration.style.opacity = "1";
+    }, 1000);
+
+    // Start effects
+    setInterval(createFlower, 1200);
+    setInterval(createBalloon, 2500);
+  });
+
+  // Update Greeting via input
+  updateBtn.addEventListener("click", function () {
+    if (nameInput.value.trim()) userName = nameInput.value.trim();
+    if (msgInput.value.trim()) msg = msgInput.value.trim();
+    updateGreeting();
+  });
+
+  // Flowers
+  function createFlower() {
+    const emojis = ["🌺","💐","🥀","🌹","🌸","🌼","🌻","🌟","🌈"];
+    const flower = document.createElement("div");
+    flower.className = "flower";
+    flower.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    flower.style.left = Math.random()*100+"vw";
+    flower.style.animationDuration = (4+Math.random()*4)+"s";
+    document.body.appendChild(flower);
+    setTimeout(()=>flower.remove(), 8000);
+  }
+
+  // Balloons
+  function createBalloon() {
+    const balloon = document.createElement("div");
+    balloon.className = "balloon";
+    const size = 30+Math.random()*40;
+    balloon.style.width = size+"px";
+    balloon.style.height = size*1.3+"px";
+    balloon.style.left = Math.random()*100+"vw";
+    balloon.style.background = `hsl(${Math.random()*360},100%,60%)`;
+    balloon.style.boxShadow = "0 0 20px "+balloon.style.background;
+    balloon.style.animationDuration = (6+Math.random()*6)+"s";
+    document.body.appendChild(balloon);
+    setTimeout(()=>balloon.remove(), 10000);
+  }
+});
+</script>
+
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '70144ff1b681a735695a019b9f4ab0e7',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/70144ff1b681a735695a019b9f4ab0e7/invoke.js"></script>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '70144ff1b681a735695a019b9f4ab0e7',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/70144ff1b681a735695a019b9f4ab0e7/invoke.js"></script>
